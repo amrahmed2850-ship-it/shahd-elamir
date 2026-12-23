@@ -1,0 +1,78 @@
+// كل حاجة بتتغيّر في المتجر موجودة هنا: المنتجات والأسعار والبانرات.
+// الأسعار من موقع العميلة الحالي (آخر تحديث عندها ٧ ديسمبر ٢٠٢٦). price: null يعني السعر على واتساب.
+export const WHATSAPP = '201288503825';
+
+const PHONE = { k: 'موديل الموبايل', ph: 'مثلًا: Samsung A36', req: true };
+const IDEA = { k: 'فكرتك', ph: 'رسمة، اسم، لون… اكتبي اللي في دماغك', long: true };
+
+export const SECTIONS = [
+  { id: 'planners', title: 'مخططات ونوت بوك ٢٠٢٧', sub: 'أغلفة مرسومة وصفحات بالعربي لسنة جديدة على مزاجك.', cols: 3 },
+  { id: 'cases', title: 'جرابات موبايل', sub: 'كولاج بورد مجفف، نقشات سجاد، ورسومات مطبوعة. كل جراب بيتعمل على مقاس موبايلك.', cols: 4 },
+  { id: 'custom', title: 'على ذوقك', sub: 'رسومات كيوت تتعدّل زي ما تحبي، وشارمز وستيكرز تكمّل الشكل.', cols: 3 },
+];
+
+// alt: الكلام المكتوب على بانر القسم (banners/cat-<id>-*.jpg)، غيّريه لو غيّرتي التصميم.
+export const CATEGORIES = [
+  { id: 'planner', section: 'planners', name: 'مخططات', img: 'planner',
+    alt: 'سنة جديدة على مزاجك: مخططات ٢٠٢٧ بأغلفة مرسومة وصفحات بالعربي' },
+  { id: 'notebook', section: 'planners', name: 'نوت بوك', img: 'journal',
+    alt: 'لكل يوم صفحة: نوت بوك ودفاتر بسلك، واسمك على الغلاف لو تحبي' },
+  { id: 'collage', section: 'cases', name: 'جرابات كولاج', img: 'collage',
+    alt: 'كولاج على موبايلك: ورد مجفف وفراشات وستيكرز تحت طبقة شفافة' },
+  { id: 'rug', section: 'cases', name: 'جرابات سجاد', img: 'rug',
+    alt: 'السجادة بقت جراب: نقشات سجاد فارسي، بالقطة أو بالحصان أو سادة' },
+  { id: 'print', section: 'cases', name: 'جرابات مطبوعة', img: 'leopard',
+    alt: 'نقشة تليق عليكي: ليوبارد وردي وتوليب أبيض، مطبوعين على مقاس موبايلك' },
+  { id: 'drawn', section: 'custom', name: 'رسومات مخصوصة', img: 'cherries',
+    alt: 'قولي الفكرة وأنا أرسمها، وبتشوفي التصميم قبل التنفيذ' },
+  { id: 'charm', section: 'custom', name: 'شارمز', img: 'charm',
+    alt: 'دلّعي موبايلك: خرز لامع ونجوم وفيونكات، للجراب أو المفتاح' },
+  { id: 'sticker', section: 'custom', name: 'ستيكرز', img: 'sheet',
+    alt: 'قصّي ولزّقي: ورقة ستيكرز للمخطط أو للابتوب' },
+];
+
+// مكان كل بانر: تحت القسم اللي اسمه في after. الصور في banners/ بنفس الاسم.
+export const BANNERS = [
+  { after: 'planners', file: 'banner-1', alt: 'اسمك على الغلاف: نوت بوك معمول ليكي', to: 'name-notebook' },
+  { after: 'cases', file: 'banner-2', alt: 'جراب من فكرتك: ابعتي رسمة أو اسم', to: 'custom-case' },
+];
+
+export const PRODUCTS = [
+  { id: 'gogh-planner', cat: 'planner', name: 'مخطط فان جوخ ٢٠٢٧', price: 450,
+    note: 'غلاف مرسوم بالإيد، ومعاه تودو ليست وورقة ستيكرز.',
+    imgs: ['planner-cover-oval', 'planner-set', 'planner-mockup-month', 'planner-mockup-week', 'planner-mockup-year', 'inside-01', 'inside-02', 'inside-06', 'inside-07', 'inside-08'],
+    options: { k: 'الغلاف', list: [
+      { name: 'ليلة النجوم', img: 'planner-cover-oval' }, { name: 'نافذة النجوم', img: 'planner-cover-bow' },
+      { name: 'صاحب القبعة الصفراء', img: 'planner-cover-painting' }, { name: 'حقل عبّاد الشمس', img: 'planner-cover-frame' },
+      { name: 'ليلة النجوم فوق الرون', img: 'planner-cover-rhone' }] } },
+  { id: 'journal-night', cat: 'notebook', name: 'نوت بوك «يُدبّر الأمر»', price: 380,
+    note: 'سلك وغلاف مرسوم بالإيد، صفحات أسبوعية ومساحة تكتبي فيها، ومعاه ورقة استيكرز.',
+    imgs: ['journal-07', 'journal-08', 'journal-01', 'journal-02', 'journal-03', 'journal-04', 'journal-05', 'journal-06'],
+    options: { k: 'النسخة', list: [{ name: '٩٩ صفحة، ٣٦ أسبوع', price: 380 }, { name: '١٣٩ صفحة، سنة كاملة', price: 400 }] } },
+  { id: 'journal-sea', cat: 'notebook', name: 'نوت بوك «يُدبّر الأمر» غلاف البحر', price: null,
+    note: '١٨٩ صفحة لسنة ٢٠٢٧: أسبوعك في صفحتين، أهداف الشهر والعادات، ومساحة للرسم والفضفضة.', imgs: ['sea-1', 'sea-2'] },
+  { id: 'name-notebook', cat: 'notebook', name: 'نوت بوك باسمك', price: null,
+    note: 'اسمك ولونك ورسمتك على الغلاف. الصورة نموذج رقمي للفكرة، والتفاصيل بنختارها معاكي.', imgs: ['name-notebook-pink', 'name-notebook'],
+    asks: [{ k: 'الاسم على الغلاف', ph: 'مثلًا: مريم', req: true }, { k: 'اللون والرسمة', ph: 'مثلًا: بنفسجي، وورد أو قطة', long: true }] },
+  { id: 'gogh-notebook', cat: 'notebook', name: 'دفتر فان جوخ', price: null, note: 'دفتر سلك ٢٠٠ ورقة بفواصل للمواد، وغلاف شجرة اللوز.', imgs: ['gogh-notebook'] },
+  { id: 'coffee-notebook', cat: 'notebook', name: 'دفتر كوفي', price: null, note: '٩٦ ورقة بغلاف مطبوع بالقهوة والقطط.', imgs: ['coffee-notebook'] },
+
+  { id: 'case-selfie', cat: 'collage', name: 'جراب كولاج Let me take a selfie', price: 290, note: 'فراشة وورود مجففة وستيكرز تسعينات تحت طبقة شفافة.', imgs: ['case-collage-1', 'case-collage-3', 'case-collage-2', 'case-collage-4'], asks: [PHONE] },
+  { id: 'case-best', cat: 'collage', name: 'جراب كولاج Be the best version of you', price: 280, note: 'مربعات وردي وفراشة وورد مجفف تحت طبقة شفافة.', imgs: ['case-best-1', 'case-best-2', 'case-best-3'], asks: [PHONE] },
+  { id: 'case-rug-cat', cat: 'rug', name: 'جراب سجادة فارسية بقطة', price: 300, note: 'نقشة سجادة بميدالية في النص، وفيها قط أبيض صغير.', imgs: ['rug-3', 'rug-4'], asks: [PHONE] },
+  { id: 'case-horse', cat: 'rug', name: 'جراب سجادة حمراء بالحصان', price: 300, note: 'نقشة سجادة حمراء بإطار مزخرف، وفيها حصان أسود كبير.', imgs: ['case-horse'], asks: [PHONE] },
+  { id: 'case-rug', cat: 'rug', name: 'جراب سجادة فارسية', price: 300, note: 'نقشة سجادة بميدالية في النص، من غير القطة.', imgs: ['rug-1', 'rug-2'], asks: [PHONE] },
+  { id: 'case-rug-flowers', cat: 'rug', name: 'جراب سجادة بنقشة ورد', price: 250, note: 'نقشة ورد أحمر بإطار مزخرف.', imgs: ['rug-red'], asks: [PHONE] },
+  { id: 'case-leopard', cat: 'print', name: 'جراب ليوبارد وردي', price: 260, note: 'وردي هادي على قلب أسود، مطبوع على مقاس موبايلك.', imgs: ['leopard-real-1', 'leopard-real-2', 'custom-oppo'], asks: [PHONE] },
+  { id: 'case-tulip', cat: 'print', name: 'جراب توليب أبيض', price: 250, note: 'توليب أبيض على نبيتي، من تصميمنا لحد التوقيع.', imgs: ['tulip-real', 'custom-a36'], asks: [PHONE] },
+
+  { id: 'case-bow', cat: 'drawn', name: 'جراب الفيونكة', price: null, note: 'فيونكة كبيرة وقلوب ونجوم. بتشوفي التصميم قبل التنفيذ.', imgs: ['case-bow'], asks: [PHONE, IDEA] },
+  { id: 'case-cherries', cat: 'drawn', name: 'جراب الكرز', price: null, note: 'كرز وقلوب على مربعات. بتشوفي التصميم قبل التنفيذ.', imgs: ['case-cherries'], asks: [PHONE, IDEA] },
+  { id: 'case-teddy', cat: 'drawn', name: 'جراب الدبدوب', price: null, note: 'دبدوب وقلوب وورد أبيض. بتشوفي التصميم قبل التنفيذ.', imgs: ['case-teddy'], asks: [PHONE, IDEA] },
+  { id: 'case-strawberry', cat: 'drawn', name: 'جراب الفراولة', price: null, note: 'فراولة وقلوب على مربعات وردي. بتشوفي التصميم قبل التنفيذ.', imgs: ['case-strawberry'], asks: [PHONE, IDEA] },
+  { id: 'charm-bows', cat: 'charm', name: 'شارمز بيونزات بفيونكات', price: 150, note: 'خرز لامع ونجوم ملوّنة وفيونكات، بيتعلّق في الجراب أو المفتاح.', imgs: ['charm-3', 'charm-1', 'charm-2', 'charm-4'] },
+  { id: 'sticker-sheet', cat: 'sticker', name: 'ورقة ستيكرز', price: null, note: 'ستيكرز بتصميمي، تتقص وتتلزق في المخطط أو على اللابتوب.', imgs: ['stickers'] },
+
+  // مش ظاهر في الأقسام، بيتفتح من البانر التاني والهيرو
+  { id: 'custom-case', cat: 'drawn', hidden: true, name: 'جراب بتصميمك', price: null, note: 'رسمة أو اسم أو صورة، وأنا أنفذها على مقاس موبايلك. بتشوفي التصميم قبل ما أبدأ.', imgs: ['case-cherries', 'case-bow', 'case-teddy', 'case-strawberry'], asks: [PHONE, { ...IDEA, req: true }] },
+];
