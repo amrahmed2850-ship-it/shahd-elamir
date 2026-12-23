@@ -1,5 +1,5 @@
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612232137';
-import { num, money, priceOf, add, summary, message } from './order.js?v=2612232137';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240053';
+import { num, money, priceOf, add, summary, message } from './order.js?v=2612240053';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -37,7 +37,6 @@ const shelf = list => list.length > 2 ? grid(list.slice(0, 8), 4, true)
   : `<ul class="grid few" style="--cols:${list.length}">${list.map(p => wide(p, p.imgs.slice(0, list.length > 1 ? 1 : 3))).join('')}</ul>`;
 const crumbs = (links, here) => `<nav class="crumbs" aria-label="مكانك في المتجر"><ol><li><a href="index.html">الرئيسية</a></li>${
   links.map(l => `<li><a href="${catUrl(l.id)}">${l.title ?? l.name}</a></li>`).join('')}<li aria-current="page"><bdi>${esc(here)}</bdi></li></ol></nav>`;
-const markNav = id => $(`.top nav a[href="${catUrl(id)}"]`)?.setAttribute('aria-current', 'true');
 $('#wa').href = `https://wa.me/${WHATSAPP}`;
 
 /* ---------- الرئيسية: بانر كل قسم وتحته منتجاته (٤ على الشاشة الكبيرة، ولحد ٨ في سلايد الموبايل) ---------- */
@@ -91,7 +90,6 @@ function categoryPage(id) {
   const more = cat && list.length < 3 ? inSection(sec.id).filter(p => p.cat !== cat.id).slice(0, 4) : [];
   const here = cat?.id ?? sec?.id ?? '';
   document.title = title + ' | Art With Shado';
-  if (cat) markNav(cat.id);
   main.innerHTML = `<section class="products page">${crumbs(cat ? [sec] : [], title)}${cat ? `<picture class="banner">${catPic(cat, 'fetchpriority="high"')}</picture>` : ''}
   <div class="head"><h1>${title}</h1>${sec && !cat ? `<p>${sec.sub}</p>` : ''}</div>
   ${cat ? '' : `<nav class="chips" aria-label="أقسام فرعية">${tabs.map(t => `<a href="${catUrl(t.id)}" ${t.id === here ? 'aria-current="page"' : ''}>${t.name}</a>`).join('')}</nav>`}
@@ -114,7 +112,6 @@ function productPage(id) {
     ...(isCase ? [['المقاس', 'بيتظبط على مقاس موبايلك'], ['قبل التنفيذ', 'بتشوفي صورة التصميم الأول']] : []),
     ['الشحن ومدة التنفيذ', 'بيتأكدوا معاكي على واتساب']];
   document.title = p.name + ' | Art With Shado';
-  markNav(cat.id);
   main.innerHTML = `<div class="product page">${crumbs([sec, cat], p.name)}
   <div class="gal"><div class="strip${sec.id === 'planners' ? '' : ' tall'}" tabindex="0" role="group" aria-label="صور المنتج">${gallery.map((g, i) => img(g, `${p.name}، صورة ${num(i + 1)}`, i ? 'loading="lazy"' : '')).join('')}</div>
   ${gallery.length > 1 ? `<div class="thumbs">${gallery.map((g, i) => `<button type="button" data-to="${i}" aria-label="صورة ${num(i + 1)}">${img(g, '', '')}</button>`).join('')}</div>` : ''}</div>
@@ -216,5 +213,5 @@ addEventListener('popstate', route);
 addEventListener('pageshow', e => { if (e.persisted) { cart = read('shado-cart', []); saveCart(); route(); } });
 
 const q = new URLSearchParams(location.search), file = location.pathname.split('/').pop();
-if (file.startsWith('category')) categoryPage(q.get('c')); else if (file.startsWith('product')) productPage(q.get('p')); else homePage();
+if (file.startsWith('category')) categoryPage(q.get('c')); else if (file.startsWith('product')) productPage(q.get('p')); else if (!file.startsWith('policy')) homePage();
 saveCart(); route();

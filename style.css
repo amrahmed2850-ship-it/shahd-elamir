@@ -26,10 +26,7 @@ button{cursor:pointer;border:0;background:none}
 .btn:hover{background:#5f0e29}.btn:active{transform:scale(.98)}
 .btn.ghost{background:#fff;color:var(--wine)}.btn.ghost:hover{background:#fff0f5}
 
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);padding:10px var(--gap);background:#fff;border-bottom:1px solid var(--line)}
-.bar{display:contents}.top .bag{order:3}
-.top nav{display:flex;justify-content:space-between;gap:clamp(12px,1.7vw,26px);margin-inline-end:auto;white-space:nowrap}
-.top nav a{padding:10px 0;font-weight:600;border-bottom:3px solid #0000;transition:border-color .2s}.top nav a:hover{color:var(--hot)}.top nav a[aria-current]{color:var(--wine);border-color:var(--hot)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:8px var(--gap);background:#fff;border-bottom:1px solid var(--line)}
 .bag{white-space:nowrap;min-height:46px;padding:6px 20px;border-radius:99px;background:var(--pink);color:var(--wine);font-weight:600;transition:background .2s}.bag:hover{background:#ffc2d6}
 .bag b{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-inline-start:6px;padding:0 6px;border-radius:99px;background:var(--wine);color:#fff;font-size:.85rem}
 
@@ -105,9 +102,13 @@ a.banner:active{transform:scale(.99)}.banner img{width:100%;height:auto}
 picture.banner{margin-bottom:32px}
 @media(hover:hover){a.banner:hover{transform:translateY(-4px)}}
 
-footer{display:grid;grid-template-columns:2fr 2fr 1fr;gap:32px;padding:48px var(--gap);background:var(--wine);color:#fff}
-footer .logo{color:#fff;font-size:2.6rem;margin-bottom:12px}footer h2{color:#fff;font-size:1.15rem;margin-bottom:8px}footer p{max-width:40ch}
-footer ol{list-style:arabic-indic inside}footer ul a{display:inline-block;padding:9px 0}footer ul a:hover{text-decoration:underline}
+.policy{max-width:760px;margin:auto;padding:28px 20px 48px}.policy h1{font-size:clamp(1.6rem,3vw,2.3rem)}.policy section{margin-top:28px}
+.policy h2{font-size:1.3rem;margin-bottom:8px}.policy li{margin-bottom:8px}.policy ul{list-style:disc;padding-inline-start:22px}.policy ol{list-style:arabic-indic;padding-inline-start:22px}.policy li::marker{color:var(--hot)}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:14px var(--gap) max(14px,env(safe-area-inset-bottom));background:var(--wine);color:#fff}
+footer .logo{color:#fff}footer ul{display:flex;align-items:center}
+.links{gap:clamp(16px,3vw,36px)}.links a{display:block;padding:9px 0}.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;transition:background .2s}.social a:hover{background:#ffffff26}.social svg{width:22px;fill:currentColor}footer :focus-visible{outline-color:#fff}
 
 dialog{border:0;padding:0;color:inherit;background:#fff;margin:auto;max-width:none;overscroll-behavior:contain}
 dialog::backdrop{background:#3a142499}
@@ -158,17 +159,9 @@ fieldset{border:0;padding:0;min-width:0}legend{font-weight:700;margin-bottom:8px
 .noscript{padding:20px;text-align:center}
 body:has(dialog[open]){overflow:hidden}
 
-/* ٨ أقسام في سطر لحد ١١٠٠، وتحت كده بينزلوا سطرين تحت اللوجو، واللوجو والسلة بس اللي بيثبتوا */
-@media(max-width:1100px){
-  .top{display:contents}
-  .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:6px var(--gap);background:#fff;box-shadow:0 2px 10px #7d163814}
-  .top nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0 10px;margin:0;padding:0 var(--gap) 4px;border-bottom:1px solid var(--line)}
-  .top nav a{padding:9px 0 7px;font-size:clamp(.84rem,3.7vw,1rem);text-align:center}
-}
 @media(max-width:900px){
   .cats ul{grid-template-columns:repeat(4,1fr);gap:18px 10px}.cats span{font-size:.875rem;line-height:1.5;max-width:9ch}
   .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:24px 12px}
-  footer{grid-template-columns:1fr}
   .grid.few{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
 }
 @media(max-width:700px){
@@ -186,9 +179,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .product+.products{padding-top:0}
-/* موبايلات أصغر من ٣٧٥: خط أصغر، وتحت ٣٥٠ الأسامي بتتقسم سطرين بدل ما تخرج برّه */
-@media(max-width:374px){.top nav{gap:0 4px}.top nav a{font-size:.8rem}}
-@media(max-width:350px){.top nav{grid-template-columns:repeat(4,1fr)}.top nav a{display:grid;place-items:center;white-space:normal;line-height:1.35}.logo{font-size:1.6rem}.bag{padding-inline:14px}.head h1{font-size:1.6rem}}
+@media(max-width:350px){.logo{font-size:1.6rem}.bag{padding-inline:14px}.head h1{font-size:1.6rem}}
 
 @media(min-width:701px){#shop .slide li:nth-child(n+5){display:none}}
 /* الموبايل: صف واحد بيتحرك يمين وشمال، وطرف الكارت التالت باين عشان يبان إن فيه كمان */
@@ -216,4 +207,6 @@ body:has(dialog[open]){overflow:hidden}
 .invite{display:grid;grid-template-columns:auto auto minmax(0,560px);justify-content:center;align-items:center;direction:ltr}.invite>*{direction:rtl}
 .invite>img{height:clamp(150px,24vw,300px);width:auto;transform:rotate(-9deg);filter:drop-shadow(0 10px 12px #5a10303d)}.invite>img+img{margin:0 clamp(20px,4vw,56px) 0 -34px;transform:rotate(6deg)}
 .invite .bubble{padding:clamp(22px,3vw,40px)}.invite .bubble p{margin:8px 0 20px;font-size:1.1rem}
-@media(max-width:700px){.invite{grid-template-columns:auto auto;row-gap:34px}.invite .bubble{grid-area:1/1/2/3;text-align:center}.invite>img{justify-self:end}.invite>img+img{justify-self:start;margin:0 0 0 -14px}.reviews{padding-bottom:22px}.reviews .slide li{flex-basis:80%}}
+@media(max-width:700px){.invite{grid-template-columns:auto auto;row-gap:34px}.invite .bubble{grid-area:1/1/2/3;text-align:center}.invite>img{justify-self:end}.invite>img+img{justify-self:start;margin:0 0 0 -14px}.reviews{padding-bottom:22px}.reviews .slide li{flex-basis:80%}  footer{padding-block:10px max(8px,env(safe-area-inset-bottom));gap:0}footer .logo{font-size:1.5rem}.social{margin-inline-end:-11px}.links{order:3;flex:1 0 100%;justify-content:space-between;gap:10px;font-size:.95rem}
+}
+@media(max-width:350px){footer .logo{font-size:1.3rem}.social a{width:40px}}
