@@ -190,7 +190,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){
   .slide{display:flex;gap:12px;margin-inline:calc(var(--gap)*-1);padding:4px var(--gap) 14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--gap);scrollbar-width:thin;scrollbar-color:#e58aa8 transparent}
   .slide li{flex:0 0 42%;scroll-snap-align:start}
-  #shop .products{padding-block:20px 28px}#shop .band{padding-block:14px}
+  #shop .products{padding-block:20px 28px}
+  /* البانر بعرض الشاشة كلها، من غير إطار ولا خلفية وراه */
+  .band{padding:0;background:none}.banner{border:0;border-radius:0;box-shadow:none}picture.banner{margin:0 calc(var(--gap)*-1) 24px}
   #shop .head,.product+.products .head{grid-template-columns:1fr auto;align-items:center;margin-bottom:12px}#shop .more,.product+.products .more{grid-area:1/2;margin:0;padding-inline:14px;font-size:.9rem}
 }
 
