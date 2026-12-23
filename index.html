@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#ffd9e6">
 <link rel="icon" href="img/s/cherries.webp">
 <link rel="preload" href="fonts/playpen-ar.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="img/hero/gogh.webp" as="image">
+<link rel="stylesheet" href="style.css?v=2612232137">
 </head>
 <body>
 <a class="skip" href="#main">روحي للمحتوى</a>
@@ -32,22 +33,16 @@
 </header>
 
 <main id="main">
-<section class="hero">
-  <div class="hero-text">
-    <h1>خلّي حاجتك شبهك</h1>
+<section class="hero" aria-labelledby="hero-h">
+  <h1 id="hero-h">خلّي حاجتك شبهك</h1>
+  <div class="stage" id="stage"></div>
+  <div class="hero-side">
     <p>جرابات وشارمز ومخططات ٢٠٢٧، كل قطعة بتتعمل بالإيد في مصر.</p>
+    <div class="moods" id="moods" role="group" aria-label="اختاري الستايل اللي شبهك"></div>
     <div class="row">
       <a class="btn" href="category.html">اتفرجي على المنتجات</a>
       <a class="btn ghost" href="product.html?p=custom-case">صمّمي جرابك</a>
     </div>
-  </div>
-  <div class="stickers">
-    <a href="product.html?p=case-tulip" style="--r:-9deg"><img src="img/s/tulip.webp" alt="جراب توليب أبيض" width="313" height="664"></a>
-    <a href="product.html?p=gogh-planner" style="--r:5deg"><img src="img/s/planner.webp" alt="مخطط فان جوخ ٢٠٢٧" width="612" height="664"></a>
-    <a href="product.html?p=case-leopard" style="--r:10deg"><img src="img/s/leopard.webp" alt="جراب ليوبارد وردي" width="313" height="664"></a>
-    <a href="product.html?p=journal-night" style="--r:-6deg"><img src="img/s/journal.webp" alt="نوت بوك يُدبّر الأمر" width="507" height="664"></a>
-    <a href="product.html?p=case-cherries" style="--r:-4deg"><img src="img/s/cherries.webp" alt="جراب الكرز" width="336" height="664"></a>
-    <a href="product.html?p=charm-bows" style="--r:8deg"><img src="img/s/charm.webp" alt="شارمز بيونزات بفيونكات" width="664" height="664"></a>
   </div>
 </section>
 
@@ -57,6 +52,8 @@
 </section>
 
 <div id="shop"></div>
+
+<section class="reviews" id="reviews" aria-labelledby="rev-h"></section>
 </main>
 
 <footer>
@@ -85,6 +82,6 @@
 
 <dialog id="cart" aria-labelledby="cart-h"></dialog>
 <noscript><p class="noscript">المتجر محتاج JavaScript. تقدري تطلبي على واتساب: 01288503825</p></noscript>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?v=2612232137"></script>
 </body>
 </html>
