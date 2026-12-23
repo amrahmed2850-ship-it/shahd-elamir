@@ -1,5 +1,5 @@
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240113';
-import { num, money, priceOf, add, summary, message } from './order.js?v=2612240113';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240120';
+import { num, money, priceOf, add, summary, message } from './order.js?v=2612240120';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -42,16 +42,16 @@ document.querySelectorAll('.wa').forEach(a => { a.href = `https://wa.me/${WHATSA
 /* ---------- الرئيسية: بانر كل قسم وتحته منتجاته (٤ على الشاشة الكبيرة، ولحد ٨ في سلايد الموبايل) ---------- */
 function heroStage() {
   const stage = $('#stage'), hero = $('.hero'), find = id => PRODUCTS.find(p => p.id === id);
-  stage.innerHTML = MOODS.map(m => { const p = find(m.p); return `<a class="scene" href="${productUrl(p)}">${
+  stage.innerHTML = MOODS.map((m, j) => { const p = find(m.p); return `<a class="scene" href="${productUrl(p)}"><img class="art" src="img/hero/${m.art}.webp" alt="" ${j ? 'fetchpriority="low"' : ''}>${
     m.imgs.map((n, i) => img('s/' + n, i ? '' : p.name, `class="s${i}"`)).join('')}</a>`; }).join('');
-  // زخارف الجانبين من بانرات الأقسام (tools/hero_sides.py)
-  hero.insertAdjacentHTML('afterbegin', MOODS.map(m => `<div class="sides" style="background:${m.bg}" aria-hidden="true">${['l', 'r'].map(s => `<picture><source media="(max-width:900px)" srcset="img/hero/${m.art}-mobile-${s}.webp"><img src="img/hero/${m.art}-desktop-${s}.webp" alt=""></picture>`).join('')}</div>`).join(''));
+  // خلفية بعرض الهيرو: -wide للكمبيوتر و-tall للموبايل
+  hero.insertAdjacentHTML('afterbegin', MOODS.map((m, i) => `<picture class="back"><source media="(max-width:900px)" srcset="img/hero/${m.art}-tall.webp"><img src="img/hero/${m.art}-wide.webp" alt="" ${i ? 'fetchpriority="low"' : ''}></picture>`).join(''));
   $('#moods').innerHTML = MOODS.map(m => `<button type="button" aria-label="${m.name}">${img('s/' + m.imgs[0], '', '')}</button>`).join('');
-  const scenes = [...stage.children], sides = [...hero.querySelectorAll('.sides')], buttons = [...$('#moods').children];
+  const scenes = [...stage.children], backs = [...hero.querySelectorAll('.back')], buttons = [...$('#moods').children];
   let now = 0;
   const show = i => {
     now = i; hero.style.setProperty('--bg', MOODS[i].bg); hero.style.setProperty('--fg', MOODS[i].ink); hero.style.setProperty('--hot', MOODS[i].hot);
-    sides.forEach((s, j) => s.classList.toggle('on', i === j));
+    backs.forEach((s, j) => s.classList.toggle('on', i === j));
     scenes.forEach((s, j) => { s.classList.toggle('on', i === j); s.inert = i !== j; });
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
   };

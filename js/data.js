@@ -33,11 +33,11 @@ export const CATEGORIES = [
 
 // ستايلات الهيرو: art من img/hero/، و imgs من img/s/ (الأولى في النص). bg لون الخلفية و ink لون الكلام.
 export const MOODS = [
-  { name: 'فان جوخ', p: 'gogh-planner', art: 'gogh', imgs: ['planner', 'planner-3', 'planner-2'], bg: '#011257', ink: '#ffffff', hot: '#ffd24a' },
-  { name: 'كولاج', p: 'case-selfie', art: 'collage', imgs: ['selfie', 'collage', 'collage-2'], bg: '#fdced0', ink: '#7d1638', hot: '#b3164f' },
-  { name: 'سجاد', p: 'case-horse', art: 'rug', imgs: ['horse', 'rug-cat', 'rug'], bg: '#580105', ink: '#ffffff', hot: '#ffdc8a' },
-  { name: 'كيوت', p: 'case-cherries', art: 'cherries', imgs: ['cherries', 'strawberry', 'teddy'], bg: '#fce3d8', ink: '#7d1638', hot: '#c2185b' },
-  { name: 'ليوبارد', p: 'case-leopard', art: 'leopard', imgs: ['leopard', 'tulip'], bg: '#6a092b', ink: '#ffffff', hot: '#ffb3cb' },
+  { name: 'فان جوخ', p: 'gogh-planner', art: 'gogh', imgs: ['planner', 'planner-3', 'planner-2'], bg: '#ffc01e', ink: '#7d1638', hot: '#011257' },
+  { name: 'كولاج', p: 'case-selfie', art: 'collage', imgs: ['selfie', 'collage', 'collage-2'], bg: '#00625e', ink: '#ffffff', hot: '#ffdd97' },
+  { name: 'سجاد', p: 'case-horse', art: 'rug', imgs: ['horse', 'rug-cat', 'rug'], bg: '#061228', ink: '#ffffff', hot: '#ffdc8a' },
+  { name: 'كيوت', p: 'case-cherries', art: 'cherries', imgs: ['cherries', 'strawberry', 'teddy'], bg: '#a01428', ink: '#ffffff', hot: '#ffe5d6' },
+  { name: 'ليوبارد', p: 'case-leopard', art: 'leopard', imgs: ['leopard', 'tulip'], bg: '#420016', ink: '#ffffff', hot: '#ffb3cb' },
 ];
 
 // آراء حقيقية بس، بإذن صاحبتها. مثال: { name: 'الاسم', text: 'الرأي', p: 'case-tulip' } و p اختياري.
