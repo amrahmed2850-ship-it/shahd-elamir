@@ -1,5 +1,5 @@
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240054';
-import { num, money, priceOf, add, summary, message } from './order.js?v=2612240054';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240102';
+import { num, money, priceOf, add, summary, message } from './order.js?v=2612240102';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -37,18 +37,21 @@ const shelf = list => list.length > 2 ? grid(list.slice(0, 8), 4, true)
   : `<ul class="grid few" style="--cols:${list.length}">${list.map(p => wide(p, p.imgs.slice(0, list.length > 1 ? 1 : 3))).join('')}</ul>`;
 const crumbs = (links, here) => `<nav class="crumbs" aria-label="مكانك في المتجر"><ol><li><a href="index.html">الرئيسية</a></li>${
   links.map(l => `<li><a href="${catUrl(l.id)}">${l.title ?? l.name}</a></li>`).join('')}<li aria-current="page"><bdi>${esc(here)}</bdi></li></ol></nav>`;
-$('#wa').href = `https://wa.me/${WHATSAPP}`;
+document.querySelectorAll('.wa').forEach(a => { a.href = `https://wa.me/${WHATSAPP}`; });
 
 /* ---------- الرئيسية: بانر كل قسم وتحته منتجاته (٤ على الشاشة الكبيرة، ولحد ٨ في سلايد الموبايل) ---------- */
 function heroStage() {
   const stage = $('#stage'), hero = $('.hero'), find = id => PRODUCTS.find(p => p.id === id);
-  stage.innerHTML = MOODS.map(m => { const p = find(m.p); return `<a class="scene" href="${productUrl(p)}"><img class="art" src="img/hero/${m.art}.webp" alt="" width="900" height="900">${
-    m.imgs.map((n, i) => img('s/' + n, i ? '' : p.name, `class="s${i}"`)).join('')}<span class="tag"><bdi>${esc(p.name)}</bdi><b>${fromPrice(p)}</b></span></a>`; }).join('');
-  $('#moods').innerHTML = MOODS.map(m => `<button type="button">${img('s/' + m.imgs[0], '', '')}<span>${m.name}</span></button>`).join('');
-  const scenes = [...stage.children], buttons = [...$('#moods').children];
+  stage.innerHTML = MOODS.map(m => { const p = find(m.p); return `<a class="scene" href="${productUrl(p)}">${
+    m.imgs.map((n, i) => img('s/' + n, i ? '' : p.name, `class="s${i}"`)).join('')}</a>`; }).join('');
+  // زخارف الجانبين من بانرات الأقسام (tools/hero_sides.py)
+  hero.insertAdjacentHTML('afterbegin', MOODS.map(m => `<div class="sides" style="background:${m.bg}" aria-hidden="true">${['l', 'r'].map(s => `<picture><source media="(max-width:900px)" srcset="img/hero/${m.art}-mobile-${s}.webp"><img src="img/hero/${m.art}-desktop-${s}.webp" alt=""></picture>`).join('')}</div>`).join(''));
+  $('#moods').innerHTML = MOODS.map(m => `<button type="button" aria-label="${m.name}">${img('s/' + m.imgs[0], '', '')}</button>`).join('');
+  const scenes = [...stage.children], sides = [...hero.querySelectorAll('.sides')], buttons = [...$('#moods').children];
   let now = 0;
   const show = i => {
-    now = i; hero.style.setProperty('--bg', MOODS[i].bg); hero.style.setProperty('--fg', MOODS[i].ink);
+    now = i; hero.style.setProperty('--bg', MOODS[i].bg); hero.style.setProperty('--fg', MOODS[i].ink); hero.style.setProperty('--hot', MOODS[i].hot);
+    sides.forEach((s, j) => s.classList.toggle('on', i === j));
     scenes.forEach((s, j) => { s.classList.toggle('on', i === j); s.inert = i !== j; });
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
   };
@@ -93,7 +96,7 @@ function categoryPage(id) {
   main.innerHTML = `<section class="products page">${crumbs(cat ? [sec] : [], title)}${cat ? `<picture class="banner">${catPic(cat, 'fetchpriority="high"')}</picture>` : ''}
   <div class="head"><h1>${title}</h1>${sec && !cat ? `<p>${sec.sub}</p>` : ''}</div>
   ${cat ? '' : `<nav class="chips" aria-label="أقسام فرعية">${tabs.map(t => `<a href="${catUrl(t.id)}" ${t.id === here ? 'aria-current="page"' : ''}>${t.name}</a>`).join('')}</nav>`}
-  ${grid(list, list.length % 3 ? 4 : 3)}${more.length ? `<div class="head"><h2>ممكن يعجبك كمان</h2></div>${grid(more, 4, true)}` : ''}</section>
+  ${id === 'drawn' ? '<a class="btn own" href="product.html?p=custom-case">صمّمي جرابك</a>' : ''}${grid(list, list.length % 3 ? 4 : 3)}${more.length ? `<div class="head"><h2>ممكن يعجبك كمان</h2></div>${grid(more, 4, true)}` : ''}</section>
   <section class="cats" aria-labelledby="cats-h"><h2 id="cats-h">أقسام تانية</h2><ul>${catList(CATEGORIES.filter(c => c.id !== id))}</ul></section>`;
 }
 
