@@ -31,12 +31,6 @@ export const CATEGORIES = [
     alt: 'قصّي ولزّقي: ورقة ستيكرز للمخطط أو للابتوب' },
 ];
 
-// مكان كل بانر: تحت القسم اللي اسمه في after. الصور في banners/ بنفس الاسم.
-export const BANNERS = [
-  { after: 'planners', file: 'banner-1', alt: 'اسمك على الغلاف: نوت بوك معمول ليكي', to: 'name-notebook' },
-  { after: 'cases', file: 'banner-2', alt: 'جراب من فكرتك: ابعتي رسمة أو اسم', to: 'custom-case' },
-];
-
 export const PRODUCTS = [
   { id: 'gogh-planner', cat: 'planner', name: 'مخطط فان جوخ ٢٠٢٧', price: 450,
     note: 'غلاف مرسوم بالإيد، ومعاه تودو ليست وورقة ستيكرز.',

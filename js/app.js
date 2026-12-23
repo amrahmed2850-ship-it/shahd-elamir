@@ -1,4 +1,4 @@
-import { WHATSAPP, SECTIONS, CATEGORIES, BANNERS, PRODUCTS } from './data.js';
+import { WHATSAPP, SECTIONS, CATEGORIES, PRODUCTS } from './data.js';
 import { num, money, priceOf, add, summary, message } from './order.js';
 
 const $ = s => document.querySelector(s);
@@ -28,22 +28,24 @@ const card = p => `<li><a class="card" href="${productUrl(p)}">
 const grid = (list, cols = 4) => `<ul class="grid" style="--cols:${cols}">${list.map(card).join('')}</ul>`;
 const catList = list => list.map(c => `<li><a href="${catUrl(c.id)}">${img('s/' + c.img)}<span>${c.name}</span></a></li>`).join('');
 // بانر القسم: banners/cat-<id>-desktop.jpg و -mobile.jpg
-const catBanner = c => `<picture class="banner cat-banner"><source media="(max-width:700px)" srcset="banners/cat-${c.id}-mobile.jpg" width="1080" height="720"><img src="banners/cat-${c.id}-desktop.jpg" alt="${esc(c.alt)}" width="1920" height="600" fetchpriority="high"></picture>`;
-const banner = b => `<div class="band"><a class="banner" href="product.html?p=${b.to}" data-banner="${b.file}"><picture>
-  <source media="(max-width:700px)" srcset="banners/${b.file}-mobile.jpg" width="1080" height="1080">
-  <img src="banners/${b.file}-desktop.jpg" alt="${esc(b.alt)}" width="1920" height="600" loading="lazy"></picture></a></div>`;
+const catPic = (c, load) => `<source media="(max-width:700px)" srcset="banners/cat-${c.id}-mobile.jpg" width="1080" height="720"><img src="banners/cat-${c.id}-desktop.jpg" alt="${esc(c.alt)}" width="1920" height="600" ${load}>`;
+// قسم فيه منتج أو اتنين: كارت عريض بصور أكتر ووصف، بدل صف نصه فاضي
+const wide = (p, shots) => `<li><a class="card wide" href="${productUrl(p)}" style="--m:${shots.length + 1}">${shots.map((s, i) => `<span class="pic${catOf[p.cat].section === 'planners' ? '' : ' tall'}">${img(s, i ? '' : p.name)}</span>`).join('')}
+  <span class="about"><strong><bdi>${esc(p.name)}</bdi></strong><span class="note">${esc(p.note)}</span><span class="price${p.price == null ? ' ask' : ''}">${fromPrice(p)}</span><span class="btn ghost">شوفي التفاصيل</span></span></a></li>`;
+const shelf = list => list.length > 2 ? grid(list.slice(0, 4))
+  : `<ul class="grid few" style="--cols:${list.length}">${list.map(p => wide(p, p.imgs.slice(0, list.length > 1 ? 1 : 3))).join('')}</ul>`;
 const crumbs = (links, here) => `<nav class="crumbs" aria-label="مكانك في المتجر"><ol><li><a href="index.html">الرئيسية</a></li>${
   links.map(l => `<li><a href="${catUrl(l.id)}">${l.title ?? l.name}</a></li>`).join('')}<li aria-current="page"><bdi>${esc(here)}</bdi></li></ol></nav>`;
 const markNav = id => $(`.top nav a[href="${catUrl(id)}"]`)?.setAttribute('aria-current', 'true');
 $('#wa').href = `https://wa.me/${WHATSAPP}`;
 
-/* ---------- الرئيسية: أول ٤ من كل قسم، والباقي في صفحته ---------- */
+/* ---------- الرئيسية: بانر كل قسم وتحته أول ٤ من منتجاته، والباقي في صفحته ---------- */
 function homePage() {
   $('#cats').innerHTML = catList(CATEGORIES);
-  $('#shop').innerHTML = SECTIONS.map(s => `<section class="products" aria-labelledby="${s.id}-h">
-  <div class="head"><h2 id="${s.id}-h">${s.title}</h2><p>${s.sub}</p><a class="more" href="${catUrl(s.id)}">شوفي القسم كله</a></div>
-  ${grid(inSection(s.id).slice(0, 4))}</section>
-  ${BANNERS.filter(b => b.after === s.id).map(banner).join('')}`).join('');
+  $('#shop').innerHTML = CATEGORIES.map(c => `<div class="band"><a class="banner" href="${catUrl(c.id)}" data-banner="${c.id}"><picture>${catPic(c, 'loading="lazy"')}</picture></a></div>
+  <section class="products" aria-labelledby="${c.id}-h">
+  <div class="head"><h2 id="${c.id}-h">${c.name}</h2><a class="more" href="${catUrl(c.id)}">شوفي القسم كله</a></div>
+  ${shelf(visible.filter(p => p.cat === c.id))}</section>`).join('');
 }
 
 /* ---------- صفحة القسم: ?c= قسم رئيسي أو فرعي، ومن غيره كل المنتجات ---------- */
@@ -57,7 +59,7 @@ function categoryPage(id) {
   const here = cat?.id ?? sec?.id ?? '';
   document.title = title + ' | Art With Shado';
   if (cat) markNav(cat.id);
-  main.innerHTML = `<section class="products page">${crumbs(cat ? [sec] : [], title)}${cat ? catBanner(cat) : ''}
+  main.innerHTML = `<section class="products page">${crumbs(cat ? [sec] : [], title)}${cat ? `<picture class="banner">${catPic(cat, 'fetchpriority="high"')}</picture>` : ''}
   <div class="head"><h1>${title}</h1>${sec && !cat ? `<p>${sec.sub}</p>` : ''}</div>
   ${cat ? '' : `<nav class="chips" aria-label="أقسام فرعية">${tabs.map(t => `<a href="${catUrl(t.id)}" ${t.id === here ? 'aria-current="page"' : ''}>${t.name}</a>`).join('')}</nav>`}
   ${grid(list, list.length % 3 ? 4 : 3)}${more.length ? `<div class="head"><h2>ممكن يعجبك كمان</h2></div>${grid(more)}` : ''}</section>
