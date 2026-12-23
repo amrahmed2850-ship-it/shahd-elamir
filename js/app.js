@@ -1,5 +1,5 @@
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240110';
-import { num, money, priceOf, add, summary, message } from './order.js?v=2612240110';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240113';
+import { num, money, priceOf, add, summary, message } from './order.js?v=2612240113';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
