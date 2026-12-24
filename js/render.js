@@ -1,6 +1,6 @@
 // قوالب الصفحات من غير أي DOM: build.mjs بيبني بيها ملفات HTML الجاهزة، وapp.js بياخد منها أجزاء السلة.
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612241010';
-import { num, money } from './order.js?v=2612241010';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612241017';
+import { num, money } from './order.js?v=2612241017';
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const img = (n, alt = '', extra = 'loading="lazy"') => `<img src="img/${n}.webp" alt="${esc(alt)}" ${extra}>`;
@@ -22,7 +22,8 @@ const card = p => `<li><a class="card" href="${productUrl(p)}">
   <strong>${cardName(p)}</strong><span class="price${p.price == null ? ' ask' : ''}">${fromPrice(p)}</span></a></li>`;
 // slide: على الموبايل بيبقى صف واحد بيتحرك يمين وشمال
 const grid = (list, cols = 4, slide) => `<ul class="grid${slide ? ' slide' : ''}" style="--cols:${cols}">${list.map(card).join('')}</ul>`;
-const catList = list => list.map(c => `<li><a href="${catUrl(c.id)}">${img('icons/category-' + c.id)}<span>${c.name}</span></a></li>`).join('');
+// رف العرض: كل قسم منتج واقف على الرف واسمه على الحرف. على الموبايل سطر واحد بيتقلّب
+const catShelf = (title, list) => `<section class="cats" aria-labelledby="cats-h" id="cats"><div class="case"><h2 id="cats-h">${title}</h2><ul>${list.map(c => `<li><a href="${catUrl(c.id)}">${img('s/' + c.pic)}<span>${c.name}</span></a></li>`).join('')}</ul></div></section>`;
 // بانر القسم: banners/cat-<id>-desktop.jpg و -mobile.jpg
 const catPic = (c, load) => `<source media="(max-width:700px)" srcset="banners/cat-${c.id}-mobile.jpg" width="1080" height="720"><img src="banners/cat-${c.id}-desktop.jpg" alt="${esc(c.alt)}" width="1920" height="600" ${load}>`;
 // قسم فيه منتج أو اتنين: كارت عريض بصور أكتر ووصف، بدل صف نصه فاضي
@@ -51,7 +52,7 @@ export function homeHtml() {
     <a class="btn" href="#cats">اتسوّقي</a>
   </div>
 </section>
-<section class="cats" aria-labelledby="cats-h"><h2 id="cats-h">بتدوّري على إيه؟</h2><ul id="cats">${catList(CATEGORIES)}</ul></section>
+${catShelf('بتدوّري على إيه؟', CATEGORIES)}
 <div id="shop">${CATEGORIES.map(c => `<div class="band"><a class="banner" href="${catUrl(c.id)}"><picture>${catPic(c, 'loading="lazy"')}</picture></a></div>
   <section class="products" aria-labelledby="${c.id}-h">
   <div class="head"><h2 id="${c.id}-h">${c.name}</h2><a class="more" href="${catUrl(c.id)}">شوفي القسم كله</a></div>
@@ -81,7 +82,7 @@ export function categoryHtml(id, copy) {
   ${cat ? '' : `<nav class="chips" aria-label="أقسام فرعية">${tabs.map(t => `<a href="${catUrl(t.id)}" ${t.id === here ? 'aria-current="page"' : ''}>${t.name}</a>`).join('')}</nav>`}
   ${id === 'drawn' ? '<a class="btn own" href="product-custom-case.html">صمّمي جرابك</a>' : ''}${grid(list, list.length % 3 ? 4 : 3)}${more.length ? `<div class="head"><h2>ممكن يعجبك كمان</h2></div>${grid(more, 4, true)}` : ''}
   ${faq(copy.faq)}</section>
-  <section class="cats" aria-labelledby="cats-h"><h2 id="cats-h">أقسام تانية</h2><ul>${catList(CATEGORIES.filter(c => c.id !== id))}</ul></section>` };
+  ${catShelf('أقسام تانية', CATEGORIES.filter(c => c.id !== id))}` };
 }
 
 /* ---------- صفحة المنتج ---------- */

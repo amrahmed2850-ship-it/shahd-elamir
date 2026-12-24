@@ -47,7 +47,7 @@ button{cursor:pointer;border:0;background:none}
 .hero{--bg:#ffc01e;--fg:#7d1638;position:relative;isolation:isolate;display:grid;grid-template:"h s" auto "t s" auto/minmax(0,1fr) minmax(0,1.15fr);align-content:center;gap:clamp(18px,2.4vw,34px) 24px;min-height:min(660px,calc(100svh - var(--bar)));padding:36px 15vw 48px 9vw;overflow:hidden;color:var(--fg);background:var(--bg);transition:background-color .45s,color .3s;text-align:center}
 .back{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s}.back.on{opacity:1}.back img{width:100%;height:100%;object-fit:cover}
 /* حافة دانتيل تحت الهيرو */
-.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:20px;background:radial-gradient(circle at 50% 100%,#fff 19px,#0000 20px) 50% 0/40px 20px repeat-x}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:20px;background:radial-gradient(circle at 50% 100%,#fff6f9 19px,#0000 20px) 50% 0/40px 20px repeat-x}
 .hero h1{grid-area:h;align-self:end;color:inherit;font-size:clamp(3rem,5.7vw,6rem);line-height:1.25}.hero em{display:block;font-style:normal;color:var(--hot);transition:color .4s}
 .hero-side{grid-area:t;align-self:start}
 .hero .btn{min-width:clamp(190px,18vw,290px);min-height:clamp(54px,5vw,74px);background:var(--hot);color:var(--bg);font-size:clamp(1.3rem,2vw,1.9rem);transition:background-color .45s,color .3s,transform .15s var(--out)}
@@ -70,11 +70,16 @@ button{cursor:pointer;border:0;background:none}
 @media(hover:hover) and (pointer:fine){.scene.on:hover .s0{scale:1.03}}
 .own{margin-bottom:24px}
 
-.cats{padding:var(--sec) var(--gap)}
-.cats h2,.head h2{font-size:clamp(1.6rem,3vw,2.4rem)}
-.cats ul{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:16px;margin-top:var(--in)}
-.cats a{display:grid;gap:12px;justify-items:center;text-align:center;font-weight:600}
-.cats img{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 6px 16px #7d163826;transition:transform .3s cubic-bezier(.3,1.6,.6,1)}
+/* الأقسام: فاترينة برف واحد، المنتجات واقفة عليه وأسماؤها على الحرف */
+.cats{padding:calc(var(--sec) + 14px) var(--gap) var(--sec);background:#fff6f9}
+.case{position:relative;padding-top:clamp(44px,4.6vw,64px);border:7px solid #fff;border-radius:38px;background:linear-gradient(#7d163814,#0000 60px),repeating-linear-gradient(90deg,#ffe1ea 0 24px,#ffdae6 0 48px);box-shadow:0 12px 30px #7d163829}
+.cats h2{position:absolute;z-index:1;left:50%;top:0;translate:-50% -50%;display:flex;align-items:center;gap:10px;width:max-content;padding:6px 30px 8px 22px;border-radius:99px;background:var(--wine);box-shadow:0 4px #b74a6b,0 10px 18px #7d163833;color:#fff;font-size:clamp(1.25rem,2.3vw,1.9rem);line-height:1.3}
+.cats h2::before{content:"";flex:none;width:1.7em;height:1.9em;margin-block:-.5em;rotate:-10deg;background:url(img/top-cherries.webp) center/contain no-repeat}
+.head h2{font-size:clamp(1.6rem,3vw,2.4rem)}
+.cats ul{display:flex;border-radius:0 0 31px 31px;overflow:hidden}.cats li{flex:1 0 0;min-width:0}
+.cats a{display:grid;grid-template:clamp(130px,14.5vw,205px) 1fr/minmax(0,1fr);justify-items:center;align-items:end;height:100%;text-align:center}
+.cats img{max-width:82%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 5px #52142a45);transform-origin:bottom;transition:transform .3s cubic-bezier(.3,1.6,.6,1)}
+.cats span{display:grid;place-items:center;width:100%;height:100%;min-height:54px;padding:15px 6px 8px;background:linear-gradient(#f7bfd1,#e795b2 9px,#0000 9px),linear-gradient(#0000 9px,#7d16384d 9px,#0000 19px),linear-gradient(#fff,#ffeaf1);color:var(--wine);font-weight:700;line-height:1.3}
 @media(hover:hover) and (pointer:fine){.cats a:hover img{transform:scale(1.05)}}
 
 .products{padding:var(--sec) var(--gap);background:#fff6f9}
@@ -209,7 +214,7 @@ fieldset{border:0;padding:0;min-width:0}legend{font-weight:700;margin-bottom:8px
 body:has(dialog[open]){overflow:hidden}
 
 @media(max-width:900px){
-  .cats ul{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);gap:18px 12px}.cats span{font-size:.875rem;line-height:1.5;max-width:9ch}
+  .cats ul{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}.cats li{flex:0 0 19%;scroll-snap-align:start}
   .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
   .grid.few{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
   .wide:has(.pic:nth-child(3)){grid-template-columns:1fr 1fr minmax(0,1.35fr)}.wide .pic:nth-child(3){display:none}
@@ -239,7 +244,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){
   .slide{display:flex;gap:12px;margin-inline:calc(var(--gap)*-1);margin-bottom:-14px;padding:4px var(--gap) 14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--gap);scrollbar-width:thin;scrollbar-color:#e58aa8 transparent}
   .slide li{flex:0 0 44%;scroll-snap-align:start}
-  #shop .head,.product+.products .head,.post+.products .head{grid-template-columns:1fr auto;align-items:center;column-gap:12px}.cats h2,.head h2{font-size:1.45rem}#shop .more,.product+.products .more,.post+.products .more{grid-area:1/2;margin:0;padding-inline:14px;font-size:.9rem}
+  #shop .head,.product+.products .head,.post+.products .head{grid-template-columns:1fr auto;align-items:center;column-gap:12px}.head h2{font-size:1.45rem}#shop .more,.product+.products .more,.post+.products .more{grid-area:1/2;margin:0;padding-inline:14px;font-size:.9rem}
 }
 
 @media(max-width:900px){
@@ -247,7 +252,7 @@ body:has(dialog[open]){overflow:hidden}
   .hero h1{font-size:min(11.6vw,5.2rem);line-height:1.2}.stage{width:min(88vw,46svh,480px)}
   .moods{margin-bottom:18px}
 }
-@media(max-width:700px){.cats{padding-bottom:calc(var(--sec) - 8px)}.cats ul{display:flex;gap:12px;margin-inline:calc(var(--gap)*-1);padding:0 var(--gap) 8px;overflow-x:auto;scrollbar-width:none}.cats li{flex:0 0 21%}}
+@media(max-width:700px){.case{padding-top:42px;border-width:5px;border-radius:28px}.cats ul{border-radius:0 0 23px 23px}.cats li{flex-basis:29%}.cats a{grid-template-rows:38vw 1fr}}
 
 /* آراء العملاء: فقاعات كلام على خلفية العميلة (tools/reviews_bg.py) */
 .reviews{display:grid;align-content:center;min-height:clamp(290px,31vw,600px);padding:clamp(32px,5vw,64px) var(--gap);background:#fcc8c5 url(img/reviews-wide.webp) center/cover}.reviews>*{min-width:0}
