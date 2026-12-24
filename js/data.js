@@ -50,9 +50,9 @@ export const PRODUCTS = [
     note: 'غلاف مرسوم بالإيد، ومعاه تودو ليست وورقة ستيكرز.',
     imgs: ['cards/gogh-planner', 'cards/planner-collection', 'cards/planner-accessories', 'planner-set', 'planner-mockup-month', 'planner-mockup-week', 'planner-mockup-year', 'inside-01', 'inside-02', 'inside-06', 'inside-07', 'inside-08'],
     options: { k: 'الغلاف', list: [
-      { name: 'ليلة النجوم', img: 'cards/gogh-planner' }, { name: 'نافذة النجوم', img: 'cards/planner-cover-bow' },
-      { name: 'صاحب القبعة الصفراء', img: 'cards/planner-cover-painting' }, { name: 'حقل عبّاد الشمس', img: 'cards/planner-cover-frame' },
-      { name: 'ليلة النجوم فوق الرون', img: 'cards/planner-cover-rhone' }] } },
+      // planner-cover-frame نفس تصميم الغلاف الأول، فمش معروض مرتين
+      { name: 'ليلة النجوم بإطار بيضاوي', img: 'cards/gogh-planner' }, { name: 'ليلة النجوم بإطار مستطيل', img: 'cards/planner-cover-rhone' },
+      { name: 'بورتريه فان جوخ', img: 'cards/planner-cover-bow' }, { name: 'الرسّام في الحقل', img: 'cards/planner-cover-painting' }] } },
   { id: 'journal-night', cat: 'notebook', name: 'نوت بوك «يُدبّر الأمر»', price: 380,
     note: 'سلك وغلاف مرسوم بالإيد، صفحات أسبوعية ومساحة تكتبي فيها، ومعاه ورقة استيكرز.',
     imgs: ['cards/journal-night', 'journal-07', 'journal-08', 'journal-01', 'journal-02', 'journal-03', 'journal-04', 'journal-05', 'journal-06'],

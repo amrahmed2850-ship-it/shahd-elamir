@@ -13,7 +13,8 @@ export function add(cart, line) {
 export function summary(cart, products) {
   const lines = cart.flatMap(l => {
     const p = products.find(x => x.id === l.id);
-    return p ? [{ ...l, p, price: priceOf(p, l.opt) }] : [];
+    // اختيار اسمه اتغيّر أو اتشال: ما يتبعتش في الطلب باسم قديم
+    return p && (!p.options || p.options.list.some(o => o.name === l.opt)) ? [{ ...l, p, price: priceOf(p, l.opt) }] : [];
   });
   return {
     lines,
