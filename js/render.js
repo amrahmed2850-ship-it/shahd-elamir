@@ -1,6 +1,6 @@
 // قوالب الصفحات من غير أي DOM: build.mjs بيبني بيها ملفات HTML الجاهزة، وapp.js بياخد منها أجزاء السلة.
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240229';
-import { num, money } from './order.js?v=2612240229';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240235';
+import { num, money } from './order.js?v=2612240235';
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const img = (n, alt = '', extra = 'loading="lazy"') => `<img src="img/${n}.webp" alt="${esc(alt)}" ${extra}>`;
@@ -61,7 +61,11 @@ ${faq(copy.faq)}</section></div>
 <section class="reviews" id="reviews" aria-labelledby="rev-h">${REVIEWS.length
     ? `<h2 id="rev-h">آراء العملاء</h2><ul class="grid slide" style="--cols:3">${REVIEWS.map(r => { const p = find(r.p);
       return `<li class="bubble"><blockquote>${esc(r.text)}</blockquote><p><b>${esc(r.name)}</b>${p ? `<a href="${productUrl(p)}">${esc(p.name)}</a>` : ''}</p></li>`; }).join('')}</ul>${cta}`
-    : `<div class="invite"><div class="bubble"><h2 id="rev-h">آراء العملاء</h2><p>اشتريتي من Art With Shado؟ ابعتيلي رأيك أو صورة القطعة معاكي، وأنزّلها هنا باسمك.</p>${cta}</div></div>`}</section>`;
+    : `<div class="invite"><div class="bubble"><h2 id="rev-h">اطلبي واطمّني</h2><ul class="points">
+      <li><b>بتشوفي جرابك الأول:</b> ببعتلك صورة التصميم على مقاس موبايلك، وأبدأ لما توافقي.</li>
+      <li><b>السعر واضح من البداية:</b> بأكد معاكي السعر النهائي والشحن ومدة التنفيذ قبل ما أبدأ.</li>
+      <li><b>لو فيه مشكلة، ليكي حق الاسترجاع:</b> كلّميني خلال ٧٢ ساعة من الاستلام لو القطعة فيها مشكلة أو عكس اللي اتفقنا عليه.</li></ul>
+      <a class="btn" href="policy.html">تفاصيل الطلب والضمان</a></div></div>`}</section>`;
 }
 
 /* ---------- صفحة القسم: رئيسي أو فرعي، ومن غير id كل المنتجات ---------- */

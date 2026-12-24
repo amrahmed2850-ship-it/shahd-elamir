@@ -236,9 +236,9 @@ body:has(dialog[open]){overflow:hidden}
 .bubble::after{content:"";position:absolute;top:100%;inset-inline-end:44px;border:solid #0000;border-width:0 0 26px 34px;border-block-start:26px solid #fff;border-block-end:0}
 .bubble blockquote{font-size:1.1rem}.bubble li p,.bubble>p{margin-top:12px}.bubble p a{margin-inline-start:10px;color:var(--wine);text-decoration:underline;text-underline-offset:4px}
 .reviews>h2{width:fit-content;margin:0 auto 24px;padding:4px 28px 8px;border-radius:99px;background:#fff}.reviews .grid{padding-bottom:36px}.reviews>.btn{display:flex;width:fit-content;margin:8px auto 0}
-.invite{width:min(100%,560px);margin:auto;text-align:center}
-.invite .bubble{padding:clamp(22px,3vw,40px)}.invite .bubble p{margin:8px 0 20px;font-size:1.1rem}
-@media(max-width:700px){.reviews{min-height:0;padding:0 var(--gap) 48px;background:#fcc8c5 url(img/reviews-mobile.webp) top/100% auto}.reviews h2{display:grid;place-content:center;width:min-content;height:43vw;margin:0 auto;padding:0;background:none;font-size:10.5vw;line-height:1.15;text-align:center}.invite .bubble{margin-top:43vw}.invite h2{position:absolute;bottom:100%;left:50%;transform:translateX(-50%)}.reviews .slide li{flex-basis:80%}.posts.slide li{flex-basis:72%}.post{font-size:1.05rem}.posts .card>.note{padding:0 12px 12px;font-size:.95rem}.table :is(th,td){padding:10px 9px;font-size:.92rem}}
+.invite{width:min(100%,600px);margin:auto;text-align:center}
+.invite .bubble{padding:clamp(22px,3vw,40px)}.invite .points{gap:12px;margin:14px 0 22px;font-size:1.1rem;line-height:1.7;text-align:start}
+@media(max-width:700px){.reviews{min-height:0;padding:0 var(--gap) 48px;background:#fcc8c5 url(img/reviews-mobile.webp) top/100% auto no-repeat}.reviews h2{display:grid;place-content:center;width:min-content;height:43vw;margin:0 auto;padding:0;background:none;font-size:10.5vw;line-height:1.15;text-align:center}.invite .bubble{margin-top:43vw}.invite h2{position:absolute;bottom:100%;left:50%;transform:translateX(-50%)}.reviews .slide li{flex-basis:80%}.posts.slide li{flex-basis:72%}.post{font-size:1.05rem}.posts .card>.note{padding:0 12px 12px;font-size:.95rem}.table :is(th,td){padding:10px 9px;font-size:.92rem}}
 /* تابلت وموبايل: الاسم والأيقونات في صف، النبذة، وبعدين اللينكات في صف */
 @media(max-width:1000px){
   footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 4px;padding-block:28px max(10px,env(safe-area-inset-bottom))}
