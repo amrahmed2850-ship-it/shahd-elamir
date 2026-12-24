@@ -1,6 +1,6 @@
-import { MOODS, WHATSAPP, PRODUCTS } from './data.js?v=2612240235';
-import { num, money, priceOf, add, summary, message } from './order.js?v=2612240235';
-import { esc, img, productUrl, catUrl } from './render.js?v=2612240235';
+import { MOODS, WHATSAPP, PRODUCTS } from './data.js?v=2612240936';
+import { num, money, priceOf, add, summary, message } from './order.js?v=2612240936';
+import { esc, img, productUrl, catUrl } from './render.js?v=2612240936';
 
 const $ = s => document.querySelector(s);
 const X = '<button class="x" type="button" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
@@ -35,9 +35,16 @@ function heroStage() {
 /* ---------- صفحة المنتج ---------- */
 function productPage(p) {
   const strip = $('.strip'), thumbs = [...document.querySelectorAll('[data-to]')];
-  const go = i => strip.scrollTo({ left: -i * strip.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  const behavior = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', go = i => strip.scrollTo({ left: -i * strip.clientWidth, behavior });
   thumbs.forEach((t, i) => { t.onclick = () => go(i); });
-  const mark = () => { const i = Math.round(Math.abs(strip.scrollLeft) / strip.clientWidth); thumbs.forEach((t, j) => t.setAttribute('aria-current', i === j)); };
+  let at = -1;
+  const mark = () => {
+    const i = Math.round(Math.abs(strip.scrollLeft) / strip.clientWidth); if (i === at) return;
+    at = i; thumbs.forEach((t, j) => t.setAttribute('aria-current', i === j));
+    // الصورة المصغّرة بتاعة اللي ظاهر تفضل باينة لو الصور كتير
+    const t = thumbs[i], box = t?.parentElement; if (!box) return;
+    const a = t.getBoundingClientRect(), b = box.getBoundingClientRect(); box.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior });
+  };
   strip.onscroll = mark; mark();
   const form = $('.info form');
   arabicErrors(form);
