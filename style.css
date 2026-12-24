@@ -204,16 +204,15 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:700px){.cats{padding-block:24px 20px}.cats ul{display:flex;gap:12px;margin-inline:calc(var(--gap)*-1);padding:0 var(--gap) 8px;overflow-x:auto;scrollbar-width:none}.cats li{flex:0 0 21%}}
 
-/* آراء العملاء: فقاعات كلام على مربعات زي بانر الرسومات */
-.reviews{padding:clamp(32px,5vw,64px) var(--gap);background:conic-gradient(#ffb3cd 25%,#fff3e6 0 50%,#ffb3cd 0 75%,#fff3e6 0) 0 0/96px 96px}
+/* آراء العملاء: فقاعات كلام على خلفية العميلة (tools/reviews_bg.py) */
+.reviews{display:grid;align-content:center;min-height:clamp(290px,31vw,600px);padding:clamp(32px,5vw,64px) var(--gap);background:#fcc8c5 url(img/reviews-wide.webp) center/cover}.reviews>*{min-width:0}
 .reviews h2{font-size:clamp(1.7rem,3.4vw,2.8rem)}
 .bubble{position:relative;padding:24px 28px;border-radius:28px;background:#fff;box-shadow:0 12px 26px #7d163830}
 .bubble::after{content:"";position:absolute;top:100%;inset-inline-end:44px;border:solid #0000;border-width:0 0 26px 34px;border-block-start:26px solid #fff;border-block-end:0}
 .bubble blockquote{font-size:1.1rem}.bubble li p,.bubble>p{margin-top:12px}.bubble p a{margin-inline-start:10px;color:var(--wine);text-decoration:underline;text-underline-offset:4px}
 .reviews>h2{width:fit-content;margin:0 auto 24px;padding:4px 28px 8px;border-radius:99px;background:#fff}.reviews .grid{padding-bottom:36px}.reviews>.btn{display:flex;width:fit-content;margin:8px auto 0}
-.invite{display:grid;grid-template-columns:auto auto minmax(0,560px);justify-content:center;align-items:center;direction:ltr}.invite>*{direction:rtl}
-.invite>img{height:clamp(150px,24vw,300px);width:auto;transform:rotate(-9deg);filter:drop-shadow(0 10px 12px #5a10303d)}.invite>img+img{margin:0 clamp(20px,4vw,56px) 0 -34px;transform:rotate(6deg)}
+.invite{width:min(100%,560px);margin:auto;text-align:center}
 .invite .bubble{padding:clamp(22px,3vw,40px)}.invite .bubble p{margin:8px 0 20px;font-size:1.1rem}
-@media(max-width:700px){.invite{grid-template-columns:auto auto;row-gap:34px}.invite .bubble{grid-area:1/1/2/3;text-align:center}.invite>img{justify-self:end}.invite>img+img{justify-self:start;margin:0 0 0 -14px}.reviews{padding-bottom:22px}.reviews .slide li{flex-basis:80%}  footer{padding-block:10px max(8px,env(safe-area-inset-bottom));gap:0}footer .logo{font-size:1.8rem}.social{margin-inline-end:-9px}.social a{width:40px}.who{order:2;flex-basis:100%;max-width:none;margin-top:4px;font-size:.9rem}.links{order:3;flex:1 0 100%;justify-content:space-between;gap:10px;font-size:.95rem}
+@media(max-width:700px){.reviews{min-height:130vw;background-image:url(img/reviews-tall.webp)}.reviews .slide li{flex-basis:80%}  footer{padding-block:10px max(8px,env(safe-area-inset-bottom));gap:0}footer .logo{font-size:1.8rem}.social{margin-inline-end:-9px}.social a{width:40px}.who{order:2;flex-basis:100%;max-width:none;margin-top:4px;font-size:.9rem}.links{order:3;flex:1 0 100%;justify-content:space-between;gap:10px;font-size:.95rem}
 }
 @media(max-width:350px){footer .logo{font-size:1.45rem}.social a{width:36px}}

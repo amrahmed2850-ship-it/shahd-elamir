@@ -1,5 +1,5 @@
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240154';
-import { num, money, priceOf, add, summary, message } from './order.js?v=2612240154';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240200';
+import { num, money, priceOf, add, summary, message } from './order.js?v=2612240200';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -71,7 +71,7 @@ function reviews() {
   $('#reviews').innerHTML = REVIEWS.length
     ? `<h2 id="rev-h">آراء العملاء</h2><ul class="grid slide" style="--cols:3">${REVIEWS.map(r => { const p = PRODUCTS.find(x => x.id === r.p);
       return `<li class="bubble"><blockquote>${esc(r.text)}</blockquote><p><b>${esc(r.name)}</b>${p ? `<a href="${productUrl(p)}">${esc(p.name)}</a>` : ''}</p></li>`; }).join('')}</ul>${cta}`
-    : `<div class="invite">${img('s/teddy')}${img('s/strawberry')}<div class="bubble"><h2 id="rev-h">آراء العملاء</h2><p>اشتريتي من Art With Shado؟ ابعتيلي رأيك أو صورة القطعة معاكي، وأنزّلها هنا باسمك.</p>${cta}</div></div>`;
+    : `<div class="invite"><div class="bubble"><h2 id="rev-h">آراء العملاء</h2><p>اشتريتي من Art With Shado؟ ابعتيلي رأيك أو صورة القطعة معاكي، وأنزّلها هنا باسمك.</p>${cta}</div></div>`;
 }
 
 function homePage() {
