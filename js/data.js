@@ -1,5 +1,9 @@
 // كل حاجة بتتغيّر في المتجر موجودة هنا: المنتجات والأسعار والبانرات.
 // الأسعار من موقع العميلة الحالي (آخر تحديث عندها ٧ ديسمبر ٢٠٢٦). price: null يعني السعر على واتساب.
+// رابط المتجر النهائي. لو اتنقل على دومين خاص، غيّريه هنا بس وشغّلي node build.mjs.
+export const SITE = 'https://amrahmed2850-ship-it.github.io/shahd-elamir/';
+// false: جوجل ما يعرضش المتجر. true: يعرضه (بعد موافقة العميلة).
+export const INDEX = false;
 export const WHATSAPP = '201288503825';
 
 const PHONE = { k: 'موديل الموبايل', ph: 'مثلًا: Samsung A36', req: true };
