@@ -16,23 +16,23 @@ export const SECTIONS = [
 ];
 
 // alt: الكلام المكتوب على بانر القسم (banners/cat-<id>-*.jpg)، غيّريه لو غيّرتي التصميم.
-// pic: صورة القسم على رف العرض، من img/s
+// الأيقونة: img/icons/category-<id>.webp
 export const CATEGORIES = [
-  { id: 'planner', pic: 'planner', section: 'planners', name: 'مخططات',
+  { id: 'planner', section: 'planners', name: 'مخططات',
     alt: 'سنة جديدة على مزاجك: مخططات ٢٠٢٧ بأغلفة مرسومة وصفحات بالعربي' },
-  { id: 'notebook', pic: 'name', section: 'planners', name: 'نوت بوك',
+  { id: 'notebook', section: 'planners', name: 'نوت بوك',
     alt: 'لكل يوم صفحة: نوت بوك ودفاتر بسلك، واسمك على الغلاف لو تحبي' },
-  { id: 'collage', pic: 'selfie', section: 'cases', name: 'جرابات كولاج',
+  { id: 'collage', section: 'cases', name: 'جرابات كولاج',
     alt: 'كولاج على موبايلك: ورد مجفف وفراشات وستيكرز تحت طبقة شفافة' },
-  { id: 'rug', pic: 'horse', section: 'cases', name: 'جرابات سجاد',
+  { id: 'rug', section: 'cases', name: 'جرابات سجاد',
     alt: 'السجادة بقت جراب: نقشات سجاد فارسي، بالقطة أو بالحصان أو سادة' },
-  { id: 'print', pic: 'leopard', section: 'cases', name: 'جرابات مطبوعة',
+  { id: 'print', section: 'cases', name: 'جرابات مطبوعة',
     alt: 'نقشة تليق عليكي: ليوبارد وردي وتوليب أبيض، مطبوعين على مقاس موبايلك' },
-  { id: 'drawn', pic: 'cherries', section: 'custom', name: 'رسومات مخصوصة',
+  { id: 'drawn', section: 'custom', name: 'رسومات مخصوصة',
     alt: 'قولي الفكرة وأنا أرسمها، وبتشوفي التصميم قبل التنفيذ' },
-  { id: 'charm', pic: 'charm', section: 'custom', name: 'شارمز',
+  { id: 'charm', section: 'custom', name: 'شارمز',
     alt: 'دلّعي موبايلك: خرز لامع ونجوم وفيونكات، للجراب أو المفتاح' },
-  { id: 'sticker', pic: 'sheet', section: 'custom', name: 'ستيكرز',
+  { id: 'sticker', section: 'custom', name: 'ستيكرز',
     alt: 'قصّي ولزّقي: ورقة ستيكرز للمخطط أو للابتوب' },
 ];
 

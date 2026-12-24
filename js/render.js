@@ -1,6 +1,6 @@
 // قوالب الصفحات من غير أي DOM: build.mjs بيبني بيها ملفات HTML الجاهزة، وapp.js بياخد منها أجزاء السلة.
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612241017';
-import { num, money } from './order.js?v=2612241017';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612241020';
+import { num, money } from './order.js?v=2612241020';
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const img = (n, alt = '', extra = 'loading="lazy"') => `<img src="img/${n}.webp" alt="${esc(alt)}" ${extra}>`;
@@ -22,8 +22,8 @@ const card = p => `<li><a class="card" href="${productUrl(p)}">
   <strong>${cardName(p)}</strong><span class="price${p.price == null ? ' ask' : ''}">${fromPrice(p)}</span></a></li>`;
 // slide: على الموبايل بيبقى صف واحد بيتحرك يمين وشمال
 const grid = (list, cols = 4, slide) => `<ul class="grid${slide ? ' slide' : ''}" style="--cols:${cols}">${list.map(card).join('')}</ul>`;
-// رف العرض: كل قسم منتج واقف على الرف واسمه على الحرف. على الموبايل سطر واحد بيتقلّب
-const catShelf = (title, list) => `<section class="cats" aria-labelledby="cats-h" id="cats"><div class="case"><h2 id="cats-h">${title}</h2><ul>${list.map(c => `<li><a href="${catUrl(c.id)}">${img('s/' + c.pic)}<span>${c.name}</span></a></li>`).join('')}</ul></div></section>`;
+// رف العرض: كل قسم دايرة على الرف واسمه على الحرف. على الموبايل سطر واحد بيتقلّب
+const catShelf = (title, list) => `<section class="cats" aria-labelledby="cats-h" id="cats"><div class="case"><h2 id="cats-h">${title}</h2><ul>${list.map(c => `<li><a href="${catUrl(c.id)}">${img('icons/category-' + c.id)}<span>${c.name}</span></a></li>`).join('')}</ul></div></section>`;
 // بانر القسم: banners/cat-<id>-desktop.jpg و -mobile.jpg
 const catPic = (c, load) => `<source media="(max-width:700px)" srcset="banners/cat-${c.id}-mobile.jpg" width="1080" height="720"><img src="banners/cat-${c.id}-desktop.jpg" alt="${esc(c.alt)}" width="1920" height="600" ${load}>`;
 // قسم فيه منتج أو اتنين: كارت عريض بصور أكتر ووصف، بدل صف نصه فاضي
