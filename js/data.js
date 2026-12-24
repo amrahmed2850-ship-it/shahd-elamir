@@ -75,6 +75,11 @@ export const PRODUCTS = [
   { id: 'case-horse', cat: 'rug', name: 'جراب سجادة حمراء بالحصان', price: 300, note: 'نقشة سجادة حمراء بإطار مزخرف، وفيها حصان أسود كبير.', imgs: ['cards/case-horse', 'case-horse'], asks: [PHONE] },
   { id: 'case-rug', cat: 'rug', name: 'جراب سجادة فارسية', price: 300, note: 'نقشة سجادة بميدالية في النص، من غير القطة.', imgs: ['cards/case-rug', 'rug-1', 'rug-2'], asks: [PHONE] },
   { id: 'case-rug-flowers', cat: 'rug', name: 'جراب سجادة بنقشة ورد', price: 250, note: 'نقشة ورد أحمر بإطار مزخرف.', imgs: ['cards/case-rug-flowers', 'rug-red'], asks: [PHONE] },
+  { id: 'case-cocoa', cat: 'print', name: 'جراب كاكاو وبطانية', price: 270, note: 'مج كاكاو بالمارشميلو على بطانية تريكو، بخلفية كريمي.', imgs: ['cards/case-cocoa', 'design-cocoa'], asks: [PHONE] },
+  { id: 'case-cable', cat: 'print', name: 'جراب صوف كابل', price: 280, note: 'ضفاير تريكو كريمي وخطوط نبيتي بندف تلج. نقشة مطبوعة.', imgs: ['cards/case-cable', 'design-cable'], asks: [PHONE] },
+  { id: 'case-bouquet', cat: 'print', name: 'جراب بوكيه شتوي', price: 290, note: 'صنوبر وتوت أحمر وشرايح برتقال وقرفة، مربوطين بفيونكة نبيتي.', imgs: ['cards/case-bouquet', 'design-bouquet'], asks: [PHONE] },
+  { id: 'case-cat', cat: 'print', name: 'جراب قطة وشمعة', price: 300, note: 'قطة نايمة على بطانية نبيتي، وجنبها شمعة ومج شاي.', imgs: ['cards/case-cat', 'design-cat'], asks: [PHONE] },
+  { id: 'case-roses', cat: 'print', name: 'جراب ورد نبيتي', price: 300, note: 'ورد وردي وأبيض وأوراق خضرا على خلفية نبيتي غامق.', imgs: ['cards/case-roses', 'design-roses'], asks: [PHONE] },
   { id: 'case-leopard', cat: 'print', name: 'جراب ليوبارد وردي', price: 260, note: 'وردي هادي على قلب أسود، مطبوع على مقاس موبايلك.', imgs: ['cards/case-leopard', 'leopard-real-1', 'leopard-real-2'], asks: [PHONE] },
   { id: 'case-tulip', cat: 'print', name: 'جراب توليب أبيض', price: 250, note: 'توليب أبيض على نبيتي، من تصميمنا لحد التوقيع.', imgs: ['cards/case-tulip', 'tulip-real'], asks: [PHONE] },
 
