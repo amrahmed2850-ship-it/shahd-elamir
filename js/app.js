@@ -1,5 +1,5 @@
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240212';
-import { num, money, priceOf, add, summary, message } from './order.js?v=2612240212';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240217';
+import { num, money, priceOf, add, summary, message } from './order.js?v=2612240217';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -22,9 +22,11 @@ const productUrl = p => 'product.html?p=' + p.id;
 const catUrl = id => 'category.html' + (id ? '?c=' + id : '');
 
 const fromPrice = p => (p.options?.list.some(o => o.price > p.price) ? 'من ' : '') + money(p.price);
+// الجملة الإنجليزي في اسم المنتج بتنزل السطر كلها على بعضها
+const cardName = p => `<bdi>${esc(p.name).replace(/[A-Za-z][A-Za-z ]+[A-Za-z]/, '<span class="en" dir="ltr">$&</span>')}</bdi>`;
 const card = p => `<li><a class="card" href="${productUrl(p)}">
   <span class="pic${catOf[p.cat].section === 'planners' ? '' : ' tall'}">${img(p.imgs[0], p.name)}</span>
-  <strong><bdi>${esc(p.name)}</bdi></strong><span class="price${p.price == null ? ' ask' : ''}">${fromPrice(p)}</span></a></li>`;
+  <strong>${cardName(p)}</strong><span class="price${p.price == null ? ' ask' : ''}">${fromPrice(p)}</span></a></li>`;
 // slide: على الموبايل بيبقى صف واحد بيتحرك يمين وشمال
 const grid = (list, cols = 4, slide) => `<ul class="grid${slide ? ' slide' : ''}" style="--cols:${cols}">${list.map(card).join('')}</ul>`;
 const catList = list => list.map(c => `<li><a href="${catUrl(c.id)}">${img('icons/category-' + c.id)}<span>${c.name}</span></a></li>`).join('');
@@ -32,7 +34,7 @@ const catList = list => list.map(c => `<li><a href="${catUrl(c.id)}">${img('icon
 const catPic = (c, load) => `<source media="(max-width:700px)" srcset="banners/cat-${c.id}-mobile.jpg" width="1080" height="720"><img src="banners/cat-${c.id}-desktop.jpg" alt="${esc(c.alt)}" width="1920" height="600" ${load}>`;
 // قسم فيه منتج أو اتنين: كارت عريض بصور أكتر ووصف، بدل صف نصه فاضي
 const wide = (p, shots) => `<li><a class="card wide" href="${productUrl(p)}" style="--m:${shots.length + 1}">${shots.map((s, i) => `<span class="pic${catOf[p.cat].section === 'planners' ? '' : ' tall'}">${img(s, i ? '' : p.name)}</span>`).join('')}
-  <span class="about"><strong><bdi>${esc(p.name)}</bdi></strong><span class="note">${esc(p.note)}</span><span class="price${p.price == null ? ' ask' : ''}">${fromPrice(p)}</span><span class="btn ghost">شوفي التفاصيل</span></span></a></li>`;
+  <span class="about"><strong>${cardName(p)}</strong><span class="note">${esc(p.note)}</span><span class="price${p.price == null ? ' ask' : ''}">${fromPrice(p)}</span><span class="btn ghost">شوفي التفاصيل</span></span></a></li>`;
 const shelf = list => list.length > 2 ? grid(list.slice(0, 8), 4, true)
   : `<ul class="grid few" style="--cols:${list.length}">${list.map(p => wide(p, p.wide ?? p.imgs.slice(0, list.length > 1 ? 1 : 3))).join('')}</ul>`;
 const crumbs = (links, here) => `<nav class="crumbs" aria-label="مكانك في المتجر"><ol><li><a href="index.html">الرئيسية</a></li>${
