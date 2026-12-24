@@ -1,6 +1,6 @@
 // قوالب الصفحات من غير أي DOM: build.mjs بيبني بيها ملفات HTML الجاهزة، وapp.js بياخد منها أجزاء السلة.
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612240956';
-import { num, money } from './order.js?v=2612240956';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612241007';
+import { num, money } from './order.js?v=2612241007';
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const img = (n, alt = '', extra = 'loading="lazy"') => `<img src="img/${n}.webp" alt="${esc(alt)}" ${extra}>`;
