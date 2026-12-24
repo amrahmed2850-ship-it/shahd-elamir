@@ -1,6 +1,6 @@
-import { MOODS, WHATSAPP, PRODUCTS } from './data.js?v=2612241007';
-import { num, money, priceOf, add, summary, message } from './order.js?v=2612241007';
-import { esc, img, productUrl, catUrl } from './render.js?v=2612241007';
+import { MOODS, WHATSAPP, PRODUCTS } from './data.js?v=2612241010';
+import { num, money, priceOf, add, summary, message } from './order.js?v=2612241010';
+import { esc, img, productUrl, catUrl } from './render.js?v=2612241010';
 
 const $ = s => document.querySelector(s);
 const X = '<button class="x" type="button" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';

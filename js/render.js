@@ -1,6 +1,6 @@
 // قوالب الصفحات من غير أي DOM: build.mjs بيبني بيها ملفات HTML الجاهزة، وapp.js بياخد منها أجزاء السلة.
-import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612241007';
-import { num, money } from './order.js?v=2612241007';
+import { WHATSAPP, SECTIONS, CATEGORIES, MOODS, REVIEWS, PRODUCTS } from './data.js?v=2612241010';
+import { num, money } from './order.js?v=2612241010';
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const img = (n, alt = '', extra = 'loading="lazy"') => `<img src="img/${n}.webp" alt="${esc(alt)}" ${extra}>`;
@@ -38,7 +38,7 @@ const articleCard = a => `<li><a class="card" href="${articleUrl(a)}"><span clas
 const articleGrid = (list, slide) => `<ul class="grid posts${slide ? ' slide' : ''}" style="--cols:3">${list.map(articleCard).join('')}</ul>`;
 
 /* ---------- الرئيسية ---------- */
-export function homeHtml(articles, copy) {
+export function homeHtml() {
   const find = id => PRODUCTS.find(p => p.id === id), m0 = MOODS[0];
   const cta = `<a class="btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('رأيي في اللي اشتريته من Art With Shado: ')}" target="_blank" rel="noopener">ابعتي رأيك على واتساب</a>`;
   return `<section class="hero" aria-labelledby="hero-h" style="--bg:${m0.bg};--fg:${m0.ink};--hot:${m0.hot}">
@@ -55,9 +55,7 @@ export function homeHtml(articles, copy) {
 <div id="shop">${CATEGORIES.map(c => `<div class="band"><a class="banner" href="${catUrl(c.id)}"><picture>${catPic(c, 'loading="lazy"')}</picture></a></div>
   <section class="products" aria-labelledby="${c.id}-h">
   <div class="head"><h2 id="${c.id}-h">${c.name}</h2><a class="more" href="${catUrl(c.id)}">شوفي القسم كله</a></div>
-  ${shelf(visible.filter(p => p.cat === c.id))}</section>`).join('')}
-<section class="products" aria-labelledby="posts-h"><div class="head"><h2 id="posts-h">مقالات تفيدك</h2><a class="more" href="articles.html">كل المقالات</a></div>${articleGrid(articles.slice(0, 3), true)}
-${faq(copy.faq)}</section></div>
+  ${shelf(visible.filter(p => p.cat === c.id))}</section>`).join('')}</div>
 <section class="reviews" id="reviews" aria-labelledby="rev-h">${REVIEWS.length
     ? `<h2 id="rev-h">آراء العملاء</h2><ul class="grid slide" style="--cols:3">${REVIEWS.map(r => { const p = find(r.p);
       return `<li class="bubble"><blockquote>${esc(r.text)}</blockquote><p><b>${esc(r.name)}</b>${p ? `<a href="${productUrl(p)}">${esc(p.name)}</a>` : ''}</p></li>`; }).join('')}</ul>${cta}`
